@@ -44,17 +44,19 @@ I build software where business systems meet LLMs. My foundation is ERP: years o
 
 - **[Engineering standards for a holding's Odoo rollout](case_studies/odoo_engineering_standards.md)**: Odoo.sh as the runbot, fast-forward releases, GitHub rulesets designed around the platform's real limits, and a lint gate proven with negative tests, all in place before the first custom module.
 
+- **[Moving a vendor-built app into company-owned infrastructure](case_studies/vendor_app_hosting_migration.md)**: sized from 31 days of metrics and a sampled training day, moved to a Render Blueprint with a private Postgres and S3 for files and write-only backups, and cut over after two rehearsals that caught a migration ledger which would have broken every later deploy. About 85% lower monthly infrastructure cost.
+
 - **[Planning an Odoo agent with an agent council](case_studies/planning_council_odoo_agent.md)**: I built a [Claude Code plugin](https://github.com/xmglord/odoo-functional-agent) that plans, applies and tests Odoo 20 configuration on demo databases, from the plan of an [experimental multi-agent pipeline](https://github.com/xmglord/council), then built plan mode's plan to compare. The page reports what each cost and broke: the pipeline's plan shipped 30 tasks and introduced 23 defects, and plan mode's built nearly the same thing at about 2.2 times the cost, with deeper testing and no clean close. It is one run of each, so the question stays open.
 
 - **[firefox-mcp-launcher](https://github.com/xmglord/firefox-mcp-launcher)**: runs Mozilla's Firefox MCP against a dedicated Firefox instance, alongside the everyday browser. The instance runs Marionette and BiDi and uses a clean profile by default, so the agent never inherits logged-in sessions. Also documents the failure modes I hit, such as a second MCP client locked out of Marionette behind an opaque error, and the launch command that silently starts nothing (fixed upstream in my merged docs PR [mozilla/firefox-mcp#220](https://github.com/mozilla/firefox-mcp/pull/220)).
 
-<!-- TODO more featured work as it lands: hosting migration case study, health_planner. -->
+<!-- TODO more featured work as it lands: health_planner. -->
 
 ### 🛠 Daily tools
 **ERP** Odoo (v15–v20), QWeb, OWL<br>
 **Languages** Python, JavaScript, SQL, Bash<br>
 **Data** PostgreSQL<br>
-**Cloud & delivery** AWS (EC2, IAM), Docker, GitHub Actions, pre-commit<br>
+**Cloud & delivery** AWS (EC2, IAM, S3), Render, Docker, GitHub Actions, pre-commit<br>
 **Automation** Playwright, Telegram Bot API<br>
 **AI** Claude Code, LLM agents
 
