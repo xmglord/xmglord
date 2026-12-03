@@ -97,14 +97,19 @@ fictitious export lets anyone run the whole cycle without Aspel, and the tests u
 
 ## Result
 
-The first report has been delivered and is with the reviewer. The cleanup runs once the answers come back;
-until then nothing has been written to Aspel, by design.
+The first report went to the business reviewers, and their answer changed the direction. Finance came back
+with a role-based model: every permission comes from a role and none is granted per user, so the open work
+is a role proposal reviewed with operations instead of a list of per-user exceptions. The guarded cleanup
+removes extra permissions but does not rewrite roles, so moving users onto the new roles needs a tool that
+does not exist yet. Nothing has been written to Aspel by the cleanup so far.
+
+Users are not deleted. Their transactions reference user-company ids, and Aspel hands the highest ids out
+again to the next user created, so a departure is now removing the user from every company. The first
+departures were done that way through the UI, after measuring what the UI writes when companies are
+removed, and the same repository now carries a script that disables the person's domain account.
 
 The acceptance test passed on SAE 8.00.37 with a throwaway user: removing extra permissions makes the user
-fall back to their role, and deleting that user leaves nothing Aspel still expects. Real users are a
-different case, because they have transaction history: Aspel reuses the highest user ids for the next user
-created, so deleting real users is held back until it is clear how their history behaves. Permission
-cleanups do not have that problem and can go first.
+fall back to their role, and deleting that user leaves nothing Aspel still expects.
 
 ## How I used AI
 
