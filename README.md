@@ -38,6 +38,8 @@ I build software where business systems meet LLMs. My foundation is ERP: years o
 - A **bug fix in Mozilla's [Firefox MCP](https://github.com/mozilla/firefox-mcp)** ([#228](https://github.com/mozilla/firefox-mcp/pull/228), released in 0.11.0): `fill_by_uid` concatenated old and new text on fields that restore their value on focus, such as React controlled inputs. Reproduced it, made the fill edit the field the way a user does, and added tests that fail without the fix.
 
 ### 🔧 Featured work
+- **[health_planner](https://github.com/xmglord/health_planner)** (work in progress, in daily use): a single-user diet backend exposed to Claude as a remote MCP server, replacing a workflow where chat agents kept the books in a spreadsheet and drifted. The model only maps words and photos to tool calls; the code does every sum, conversion and stock movement, and estimates stay marked as estimates. SQLite replicated with Litestream and a restore tested in CI, an in-process OAuth server, Fly.io behind its own domain. Training and an offline Android client come next.
+
 - **[Auditing users and permissions in a legacy ERP](case_studies/aspel_user_audit.md)**: reverse-engineered an undocumented Firebird schema and built a report → review → guarded cleanup cycle for Aspel SAE/BANCO, with a single atomic write path, rehearsal and verified backups.
 
 - **[AltScore Makers Challenge](case_studies/altscore_makers_challenge.md)**: 8 of 9 hiring puzzles against a live API in about a day, enough for the CTO interview; I planned each solution and Claude Code wrote the code from that plan.
@@ -50,15 +52,15 @@ I build software where business systems meet LLMs. My foundation is ERP: years o
 
 - **[firefox-mcp-launcher](https://github.com/xmglord/firefox-mcp-launcher)**: runs Mozilla's Firefox MCP against a dedicated Firefox instance, alongside the everyday browser. The instance runs Marionette and BiDi and uses a clean profile by default, so the agent never inherits logged-in sessions. Also documents the failure modes I hit, such as a second MCP client locked out of Marionette behind an opaque error, and the launch command that silently starts nothing (fixed upstream in my merged docs PR [mozilla/firefox-mcp#220](https://github.com/mozilla/firefox-mcp/pull/220)).
 
-<!-- TODO more featured work as it lands: health_planner. -->
+<!-- TODO more featured work as it lands. -->
 
 ### 🛠 Daily tools
 **ERP** Odoo (v15–v20), QWeb, OWL<br>
 **Languages** Python, JavaScript, SQL, Bash<br>
-**Data** PostgreSQL<br>
+**Data** PostgreSQL, SQLite<br>
 **Cloud & delivery** AWS (EC2, IAM, S3), Render, Docker, GitHub Actions, pre-commit<br>
 **Automation** Playwright, Telegram Bot API<br>
-**AI** Claude Code, LLM agents
+**AI** Claude Code, LLM agents, MCP servers
 
 ### 📫 Let's talk
 - **LinkedIn:** [German Loredo Becerra](https://www.linkedin.com/in/german-loredo-becerra-2a52a2235/)
