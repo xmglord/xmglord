@@ -1,8 +1,8 @@
 # AltScore Makers Challenge
 
-*AltScore's hiring challenge: nine programming puzzles against a live API, where a full score leads to an
-interview with the CTO. The challenge is still open, so this page shows how I approached each problem,
-not the answers. Code available on request.*
+*AltScore's hiring challenge: nine programming puzzles against a live API, where a full score led to an
+interview with the CTO. The challenge has closed; the code is in
+[xmglord/altscore-makers-challenge](https://github.com/xmglord/altscore-makers-challenge).*
 
 ## Result
 
